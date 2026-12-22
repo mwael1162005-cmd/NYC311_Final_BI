@@ -1,0 +1,139 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 17.0.1000.7 for 64-bit
+Copyright (C) 2025 Microsoft. All rights reserved.
+
+Started:  11:50:55 PM
+Info: 2026-12-19 23:50:56.53
+   Code: 0x4004300A
+   Source: Load and normalize requests SSIS.Pipeline
+   Description: Validation phase is beginning.
+End Info
+Progress: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Validating: 0% complete
+End Progress
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+Progress: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Validating: 33% complete
+End Progress
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+Progress: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Validating: 66% complete
+End Progress
+CustomEvent: 2026-12-19 23:50:56.53
+   Source: Load and normalize requests 
+   Name: OnPipelinePreComponentCall
+   Description: Data flow engine will call a component method.
+End CustomEvent
+Warning: 2026-12-19 23:51:11.70
+   Code: 0x8020F45F
+   Source: Load_NYC311_Stage Connection manager "Warehouse SQL"
+   Description: SSIS Error Code DTS_W_CANNOTACQUIRECONNECTIONFROMCONNECTIONMANAGER.  The AcquireConnection method call to the connection manager "OleDbConnectionManager" failed with error code 0x80004005.  Wait 5 seconds to retry.
+End Warning
+Error: 2026-12-19 23:51:31.83
+   Code: 0xC0202009
+   Source: Load_NYC311_Stage Connection manager "Warehouse SQL"
+   Description: SSIS Error Code DTS_E_OLEDBERROR.  An OLE DB error has occurred. Error code: 0x80004005.
+An OLE DB record is available.  Source: "Microsoft OLE DB Driver for SQL Server"  Hresult: 0x80004005  Description: "Login timeout expired".
+An OLE DB record is available.  Source: "Microsoft OLE DB Driver for SQL Server"  Hresult: 0x80004005  Description: "A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online.".
+An OLE DB record is available.  Source: "Microsoft OLE DB Driver for SQL Server"  Hresult: 0x80004005  Description: "TCP Provider: The wait operation timed out.
+".
+End Error
+Error: 2026-12-19 23:51:31.84
+   Code: 0xC020801C
+   Source: Load and normalize requests OLE DB Destination [76]
+   Description: SSIS Error Code DTS_E_CANNOTACQUIRECONNECTIONFROMCONNECTIONMANAGER.  The AcquireConnection method call to the connection manager "Warehouse SQL" failed with error code 0xC0202009.  There may be error messages posted before this with more information on why the AcquireConnection method call failed.
+End Error
+CustomEvent: 2026-12-19 23:51:31.84
+   Source: Load and normalize requests 
+   Name: OnPipelinePostComponentCall
+   Description: Data flow engine has finished a call to a component method.
+End CustomEvent
+Error: 2026-12-19 23:51:31.84
+   Code: 0xC0047017
+   Source: Load and normalize requests SSIS.Pipeline
+   Description: OLE DB Destination failed validation and returned error code 0xC020801C.
+End Error
+Progress: 2026-12-19 23:51:31.84
+   Source: Load and normalize requests 
+   Validating: 100% complete
+End Progress
+Error: 2026-12-19 23:51:31.84
+   Code: 0xC004700C
+   Source: Load and normalize requests SSIS.Pipeline
+   Description: One or more component failed validation.
+End Error
+Error: 2026-12-19 23:51:31.84
+   Code: 0xC0024107
+   Source: Load and normalize requests 
+   Description: There were errors during task validation.
+End Error
+Warning: 2026-12-19 23:51:31.84
+   Code: 0x80019002
+   Source: Load_NYC311_Stage 
+   Description: SSIS Warning Code DTS_W_MAXIMUMERRORCOUNTREACHED.  The Execution method succeeded, but the number of errors raised (5) reached the maximum allowed (1); resulting in failure. This occurs when the number of errors reaches the number specified in MaximumErrorCount. Change the MaximumErrorCount or fix the errors.
+End Warning
+DTExec: The package execution returned DTSER_FAILURE (1).
+Started:  11:50:55 PM
+Finished: 11:51:31 PM
+Elapsed:  35.906 seconds

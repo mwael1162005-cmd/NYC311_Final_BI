@@ -1,0 +1,880 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/19/2026 9:43:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-C88SCID"
+  DTS:CreatorName="DESKTOP-C88SCID\SH"
+  DTS:DelayValidation="True"
+  DTS:Description="Load the official NYC 311 extract and normalize borough names."
+  DTS:DTSID="{C87C0E9D-1D54-42D8-9610-50CD103E1756}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_NYC311_Stage"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{90A4FCFB-84E5-43BE-95F7-2FA3E30A2D7A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[NYC 311 CSV]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{AF186AFB-B58B-4E6F-A446-05ED7EE9B80B}"
+      DTS:ObjectName="NYC 311 CSV">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter="_x000A_"
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\SH\Documents\Codex\2026-12-17\new-chat\outputs\NYC311_Final_BI\data\raw\nyc311_2024_01.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="unique_key"
+              DTS:DTSID="{5120C820-89EA-40D7-AF3F-B8D8B89F60EE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="created_date"
+              DTS:DTSID="{B554AD0E-A1E0-4544-9A00-40F7957F593A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="40"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="closed_date"
+              DTS:DTSID="{54E82425-CAAE-49A6-9ECC-4A4DE000CD7E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="agency"
+              DTS:DTSID="{73F368C1-8341-46AA-83E4-EB01C08631F5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="250"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="complaint_type"
+              DTS:DTSID="{FC5AE2A7-C75D-4517-95AC-52ECA13B3A10}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="borough"
+              DTS:DTSID="{C1B278DA-D700-4978-A634-A82C3EDD9AD4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="status"
+              DTS:DTSID="{FED34209-36B9-496D-9F64-0FF088D18543}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Warehouse SQL]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{88D45975-9435-4B37-A612-16197C50337A}"
+      DTS:ObjectName="Warehouse SQL">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=tcp:127.0.0.1,1434;Initial Catalog=NYC311_Final_BI;Provider=MSOLEDBSQL;Integrated Security=SSPI;Trust Server Certificate=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load and normalize requests"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{B13B84D5-FDB8-4881-8D75-9E1B7C6FCC4E}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load and normalize requests"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load and normalize requests\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[unique_key]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="unique_key"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[unique_key]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[created_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="created_date"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[created_date]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[closed_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="closed_date"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[closed_date]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[agency]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="agency"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[agency]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[complaint_type]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="complaint_type"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[complaint_type]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[borough]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="borough"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[borough]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input].Columns[status]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="status"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_unique_key]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_unique_key]"
+                      name="u_unique_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,20)[unique_key]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,20)[unique_key]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_created_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="40"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_created_date]"
+                      name="u_created_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,40)[created_date]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,40)[created_date]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_closed_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="40"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_closed_date]"
+                      name="u_closed_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,40)[closed_date]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,40)[closed_date]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_agency]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_agency]"
+                      name="u_agency"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)[agency]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)[agency]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_complaint_type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="250"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_complaint_type]"
+                      name="u_complaint_type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,250)[complaint_type]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,250)[complaint_type]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_borough]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_borough]"
+                      name="u_borough"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)[borough]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)[borough]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_status]"
+                      name="u_status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)[status]</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)[status]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[borough_norm]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[borough_norm]"
+                      name="borough_norm"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)(ISNULL([borough]) ? "UNSPECIFIED" : UPPER(TRIM((DT_WSTR,100)[borough])))</property>
+                        <property
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)(ISNULL([borough]) ? "UNSPECIFIED" : UPPER(TRIM((DT_WSTR,100)[borough])))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load and normalize requests\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load and normalize requests\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[NYC 311 CSV]"
+                  connectionManagerRefId="Package.ConnectionManagers[NYC 311 CSV]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[unique_key]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[unique_key]"
+                      length="20"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[unique_key]"
+                      name="unique_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[created_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[created_date]"
+                      length="40"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[created_date]"
+                      name="created_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[closed_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[closed_date]"
+                      length="40"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[closed_date]"
+                      name="closed_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[agency]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[agency]"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[agency]"
+                      name="agency"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[complaint_type]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[complaint_type]"
+                      length="250"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[complaint_type]"
+                      name="complaint_type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[borough]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[borough]"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[borough]"
+                      name="borough"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[status]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[status]"
+                      length="100"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].Columns[status]"
+                      name="status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[unique_key]"
+                      codePage="65001"
+                      dataType="str"
+                      length="20"
+                      name="unique_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[created_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="40"
+                      name="created_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[closed_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="40"
+                      name="closed_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[agency]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="agency" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[complaint_type]"
+                      codePage="65001"
+                      dataType="str"
+                      length="250"
+                      name="complaint_type" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[borough]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="borough" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="status" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load and normalize requests\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[Request]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load and normalize requests\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Warehouse SQL]"
+                  connectionManagerRefId="Package.ConnectionManagers[Warehouse SQL]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_unique_key]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="u_unique_key"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[unique_key]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_unique_key]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_created_date]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="u_created_date"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[created_date]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_created_date]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_closed_date]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="u_closed_date"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[closed_date]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_closed_date]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_agency]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="u_agency"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[agency]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_agency]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_complaint_type]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="u_complaint_type"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[complaint_type]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_complaint_type]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_borough]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="u_borough"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borough]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_borough]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[u_status]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="u_status"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[status]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[u_status]" />
+                    <inputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[borough_norm]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="borough_norm"
+                      externalMetadataColumnId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borough_norm]"
+                      lineageId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output].Columns[borough_norm]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[unique_key]"
+                      dataType="wstr"
+                      length="20"
+                      name="unique_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[created_date]"
+                      dataType="wstr"
+                      length="40"
+                      name="created_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[closed_date]"
+                      dataType="wstr"
+                      length="40"
+                      name="closed_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[agency]"
+                      dataType="wstr"
+                      length="100"
+                      name="agency" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[complaint_type]"
+                      dataType="wstr"
+                      length="250"
+                      name="complaint_type" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borough]"
+                      dataType="wstr"
+                      length="100"
+                      name="borough" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="100"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[borough_norm]"
+                      dataType="wstr"
+                      length="100"
+                      name="borough_norm" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load and normalize requests\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load and normalize requests\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load and normalize requests\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load and normalize requests\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load and normalize requests.Paths[Derived Column Output]"
+              endId="Package\Load and normalize requests\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load and normalize requests\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load and normalize requests.Paths[Flat File Source Output]"
+              endId="Package\Load and normalize requests\Derived Column.Inputs[Derived Column Input]"
+              name="Flat File Source Output"
+              startId="Package\Load and normalize requests\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+</DTS:Executable>

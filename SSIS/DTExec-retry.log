@@ -1,0 +1,26 @@
+Microsoft (R) SQL Server Execute Package Utility
+Version 11.0.7001.0 for 32-bit
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Started:  11:46:36 PM
+Error: 2026-12-19 23:46:36.65
+   Code: 0xC001700A
+   Source: Load_NYC311_Stage 
+   Description: The version number in the package is not valid. The version number cannot be greater than current version number.
+End Error
+Error: 2026-12-19 23:46:36.65
+   Code: 0xC0016020
+   Source: Load_NYC311_Stage 
+   Description: Package migration from version 8 to version 6 failed with error 0xC001700A "The version number in the package is not valid. The version number cannot be greater than current version number.".
+End Error
+Error: 2026-12-19 23:46:36.65
+   Code: 0xC0010018
+   Source: Load_NYC311_Stage 
+   Description: Error loading value "<DTS:Property xmlns:DTS="www.microsoft.com/SqlServer/Dts" DTS:Name="PackageFormatVersion">8</DTS:Property>" from node "DTS:Property".
+End Error
+Could not load package "C:\Users\SH\Documents\Codex\2026-12-17\new-chat\outputs\NYC311_Final_BI\SSIS\Load_NYC311_Stage.dtsx" because of error 0xC0010014.
+Description: The package failed to load due to error 0xC0010014 "One or more error occurred. There should be more specific errors preceding this one that explains the details of the errors. This message is used as a return value from functions that encounter errors.". This occurs when CPackage::LoadFromXML fails.
+Source: Load_NYC311_Stage
+Started:  11:46:36 PM
+Finished: 11:46:36 PM
+Elapsed:  0.344 seconds

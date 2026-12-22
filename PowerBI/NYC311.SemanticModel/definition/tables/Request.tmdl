@@ -1,0 +1,45 @@
+table Request
+
+	column SourceRequestID
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: SourceRequestID
+
+	column RequestDate
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: RequestDate
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Borough
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Borough
+
+	column Agency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Agency
+
+	column ComplaintType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ComplaintType
+
+	column RequestCount
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: RequestCount
+
+	partition Request = m
+		mode: import
+		source =
+			let
+		    Source = Sql.Database(".", "NYC311_Final_BI"),
+			    Requests = Source{[Schema="rpt", Item="vRequest"]}[Data]
+			in
+			    Requests
